@@ -1,7 +1,7 @@
 /* Excelencia Automotriz - Service Worker v3
    GitHub Pages fija Cache-Control max-age=600 y no permite headers custom.
    Este SW extiende a 1 año (31536000s) para visitas repetidas y offline. */
-var CACHE = 'excelencia-v3';
+var CACHE = 'excelencia-v4';
 var CORE = [
   '/',
   '/index.html',

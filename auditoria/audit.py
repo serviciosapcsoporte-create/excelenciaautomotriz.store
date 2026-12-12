@@ -389,7 +389,8 @@ def audit_static(cfg):
 
         # ---------- indexabilidad ----------
         rob = (sc.meta_names.get("robots") or "").lower()
-        if "noindex" in rob and rel != "404.html":
+        expect_noindex = set(cfg["scan"].get("expect_noindex") or [])
+        if "noindex" in rob and rel != "404.html" and rel not in expect_noindex:
             col.add("noindex", "technical", "critical", "Pagina indexable marcada noindex", rel, rob,
                     "Quitar noindex de paginas comerciales.")
 
@@ -637,18 +638,26 @@ def audit_static(cfg):
                     col.add("desc-duplicate", "onpage", "medium", "Description duplicada", r, t[:80],
                             "Description propia por pagina con la zona y el precio.")
 
-    # huerfanas: paginas sin enlaces entrantes
+    expect_noindex = set(cfg["scan"].get("expect_noindex") or [])
+
+    # huerfanas: paginas sin enlaces entrantes (una noindex se desenlaza a proposito)
     for rel in docs:
         if rel == "index.html":
+            continue
+        if rel in expect_noindex:
+            continue
+        if "noindex" in (docs[rel]["scan"].meta_names.get("robots") or "").lower():
             continue
         if not inbound.get(rel):
             col.add("orphan", "technical", "high", "Pagina huerfana (sin enlaces internos)", rel, "",
                     "Enlazar desde el blog, el footer o la pagina de localidades.")
 
-    # duplicidad de contenido entre subpaginas
+    # duplicidad de contenido entre subpaginas (las noindex no compiten: se excluyen)
     shingles = {}
     for rel, d in docs.items():
         if not rel.count("/"):
+            continue
+        if rel in expect_noindex:
             continue
         txt = norm(" ".join(d["scan"].text_main)).lower()
         ws = re.findall(r"[a-z0-9ñ]+", strip_accents(txt).lower())
@@ -708,6 +717,10 @@ def audit_static(cfg):
         sm_paths = {urlparse(u).path.lstrip("/") or "index.html" for u in sm_urls}
         local = set(docs)
         for rel in sorted(local - sm_paths):
+            # una pagina noindex queda fuera del sitemap a proposito: no es un hallazgo
+            rob = (docs[rel]["scan"].meta_names.get("robots") or "").lower()
+            if "noindex" in rob:
+                continue
             col.add("sitemap-missing-url", "technical", "high", "Pagina fuera del sitemap", rel, "",
                     "Añadir la URL al sitemap o marcarla noindex.")
         for p in sorted(sm_paths - local):

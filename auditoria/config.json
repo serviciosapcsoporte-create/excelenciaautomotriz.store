@@ -29,7 +29,21 @@
   "scan": {
     "include": ["*.html", "blog/*.html", "localidades/*.html"],
     "exclude": ["node_modules/*", "auditoria/*", ".git/*"],
-    "skip_urls": ["404.html"]
+    "skip_urls": ["404.html"],
+    "expect_noindex": [
+      "localidades/chia.html",
+      "localidades/cota.html",
+      "localidades/el-rosal.html",
+      "localidades/funza.html",
+      "localidades/la-calera.html",
+      "localidades/madrid.html",
+      "localidades/mosquera.html",
+      "localidades/sopo.html",
+      "localidades/soacha.html",
+      "localidades/tabio.html",
+      "localidades/tenjo.html",
+      "localidades/zipaquira.html"
+    ]
   },
   "weights": {
     "technical": 22,
