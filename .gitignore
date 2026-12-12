@@ -15,3 +15,12 @@ node_modules/
 *.swp
 *.swo
 *~
+
+# Reportes del pipeline de auditoria (se regeneran con .\pipeline.ps1)
+auditoria/reportes/
+auditoria/reporte.html
+auditoria/reporte.md
+auditoria/resumen.json
+auditoria/historial.csv
+auditoria/lighthouse-stdout.log
+auditoria/lighthouse-stderr.log

@@ -1,0 +1,57 @@
+{
+  "$comment": "Configuracion del pipeline de auditoria SEO + performance de excelenciaautomotriz.store. Editar aqui, no en audit.py.",
+  "site": {
+    "base_url": "https://excelenciaautomotriz.store",
+    "host": "excelenciaautomotriz.store",
+    "cdn_host_hint": "GitHub Pages",
+    "name": "Excelencia Automotriz"
+  },
+  "business": {
+    "phone_digits": "3204420417",
+    "whatsapp_digits": "573204420417",
+    "address": "Cra. 56 #14-56",
+    "city": "Bogotá",
+    "region": "Puente Aranda"
+  },
+  "thresholds": {
+    "title_min": 30,
+    "title_max": 65,
+    "description_min": 110,
+    "description_max": 165,
+    "thin_content_words": 300,
+    "html_weight_kb": 100,
+    "inline_css_kb": 15,
+    "image_weight_kb": 200,
+    "video_weight_kb": 900,
+    "localidad_uniqueness": 0.70,
+    "ttfb_ms": 1200
+  },
+  "scan": {
+    "include": ["*.html", "blog/*.html", "localidades/*.html"],
+    "exclude": ["node_modules/*", "auditoria/*", ".git/*"],
+    "skip_urls": ["404.html"]
+  },
+  "weights": {
+    "technical": 22,
+    "content": 23,
+    "onpage": 20,
+    "schema": 10,
+    "performance": 10,
+    "ai": 10,
+    "images": 5
+  },
+  "live": {
+    "enabled": true,
+    "concurrency": 10,
+    "timeout_s": 25,
+    "check_tls": true,
+    "check_drift": true,
+    "check_headers": true
+  },
+  "lighthouse": {
+    "enabled": true,
+    "urls": ["/"],
+    "presets": ["mobile", "desktop"],
+    "timeout_s": 240
+  }
+}
