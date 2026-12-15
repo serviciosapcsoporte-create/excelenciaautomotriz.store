@@ -311,7 +311,7 @@ header {
   font-size: 11px; font-weight: 700; text-transform: uppercase;
   letter-spacing: .12em; color: var(--blue);
 }
-.section-header h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.01em; margin-top: 4px; }
+.section-header h2, .section-header h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.01em; margin-top: 4px; }
 .section-header p { color: var(--slate-600); margin-top: 8px; font-size: 15px; }
 .section.dark { background: var(--dark); color: #fff; }
 .section.dark .section-header h2 { color: #fff; }
@@ -347,7 +347,7 @@ header {
 }
 .card.gold { border-color: rgba(255,204,0,.6); }
 .card.dark { background: #1E293B; border-color: rgba(255,255,255,.08); color: #fff; }
-.card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.card h2, .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
 .card p { color: var(--slate-600); font-size: 14px; }
 .card.dark p { color: #CBD5E1; }
 .card .tag {
