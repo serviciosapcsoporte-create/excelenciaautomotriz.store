@@ -556,24 +556,33 @@ def audit_static(cfg):
             col.add("jsonld-missing", "schema", "high", "Pagina sin datos estructurados", rel, "",
                     "Añadir LocalBusiness + Service (y BreadcrumbList en subpaginas).")
         if "LocalBusiness" in types:
-            lb = {}
+            # el LocalBusiness puede venir anidado (provider, @graph, lista): se
+            # recogen todos los nodos y se exige la propiedad en al menos uno
+            lbs = []
             for blob in sc.jsonld_raw:
                 try:
                     data = json.loads(blob)
                 except Exception:
                     continue
-                if isinstance(data, dict) and data.get("@type") == "LocalBusiness":
-                    lb = data
-                    break
+                stack = [data]
+                while stack:
+                    node = stack.pop()
+                    if isinstance(node, dict):
+                        if node.get("@type") == "LocalBusiness":
+                            lbs.append(node)
+                        stack.extend(v for v in node.values() if isinstance(v, (dict, list)))
+                    elif isinstance(node, list):
+                        stack.extend(node)
             for prop in ("name", "telephone", "address", "geo", "url", "openingHoursSpecification"):
-                if prop not in lb:
+                if not any(prop in lb for lb in lbs):
                     col.add("jsonld-localbusiness-" + prop, "schema", "medium",
                             "LocalBusiness sin %s" % prop, rel, "",
                             "Completar %s en el schema LocalBusiness." % prop)
-            tel = re.sub(r"\D", "", str(lb.get("telephone", "")))
-            if tel and tel != biz["phone_digits"] and tel != biz["whatsapp_digits"]:
-                col.add("jsonld-phone", "schema", "high", "Telefono del schema no coincide", rel,
-                        str(lb.get("telephone")), "Unificar el NAP con el numero real.")
+            tels = {re.sub(r"\D", "", str(lb.get("telephone", ""))) for lb in lbs if lb.get("telephone")}
+            for tel in tels:
+                if tel and tel != biz["phone_digits"] and tel != biz["whatsapp_digits"]:
+                    col.add("jsonld-phone", "schema", "high", "Telefono del schema no coincide", rel,
+                            tel, "Unificar el NAP con el numero real.")
         if "FAQPage" in types:
             col.add("schema-faq", "schema", "info",
                     "FAQPage presente (sin rich result en Google desde mayo 2026)", rel, "",
