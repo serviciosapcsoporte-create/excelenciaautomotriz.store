@@ -732,4 +732,92 @@ footer a:hover { color: var(--gold); }
 @media (prefers-contrast: more) {
   header { background: #fff; backdrop-filter: none; border-bottom: 1px solid var(--border); }
 }
-  
+/* ---- Estética compartida de tienda directa ---- */
+:root {
+  --bg-light: #F3F3F3;
+  --dark: #1A1A1A;
+  --blue: #D71920;
+  --gold: #FFE500;
+  --gold-d: #F2D900;
+  --slate-500: #666666;
+  --slate-600: #555555;
+  --emerald: #198754;
+  --red: #D71920;
+  --border: #D6D6D6;
+}
+
+body { background: #FFFFFF; color: #242424; overflow-x: hidden; }
+.topbar { background: var(--gold); color: #171717; letter-spacing: 0; overflow: hidden; }
+.topbar .tb-sep { background: rgba(0,0,0,.30); }
+header { top: 35px; background: #161616; border: 0; backdrop-filter: none; }
+.navbar { max-width: 1240px; height: 66px; }
+.brand-logo { background: #FFFFFF; padding: 3px; border-radius: 2px; }
+.nav-links a { color: #FFFFFF; border-radius: 2px; font-size: 12px; text-transform: uppercase; }
+.nav-links a:hover, .nav-links a.active { background: #333333; color: var(--gold); }
+.cta-top, .cta-top.wa { background: var(--red); border: 0; border-radius: 2px; box-shadow: none; color: #FFFFFF; font-weight: 800; text-transform: uppercase; }
+.cta-top:hover, .cta-top.wa:hover { background: #B9151B; border-color: #B9151B; box-shadow: none; }
+
+.hero { min-height: 0; display: block; padding: 38px 24px 42px; background: #FFFFFF; color: #242424; isolation: auto; }
+.hero-video, .hero-overlay { display: none; }
+.hero-content { max-width: 1120px; text-align: left; align-items: flex-start; }
+.hero h1 { max-width: 800px; color: #202020; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 900; line-height: 1.04; letter-spacing: 0; text-transform: uppercase; }
+.hero h1 .hl { color: var(--red); }
+.hero .sub { max-width: 720px; color: #555555; text-align: left; }
+.hero .stats { justify-content: flex-start; }
+.hero .stats .stat { border: 1px solid #D9D9D9; border-radius: 2px; background: #F3F3F3; color: #282828; box-shadow: none; backdrop-filter: none; }
+.hero .stats .stat svg { color: var(--emerald); }
+.vehicle-search { max-width: 840px; }
+.vehicle-search-kicker { color: #444444; text-align: left; }
+.vehicle-search-bar { border: 1px solid #D6D6D6; border-radius: 2px; background: #EFEFEF; box-shadow: none; backdrop-filter: none; }
+.vs-field select { border: 1px solid #C9C9C9; border-radius: 2px; background-color: #FFFFFF; color: #252525; }
+.vs-field select:focus { border-color: var(--red); background-color: #FFFFFF; box-shadow: 0 0 0 2px rgba(215,25,32,.14); }
+
+.section { background: #FFFFFF; }
+.section.dark { background: #F0F0F0; color: #252525; }
+.section.dark .section-header h2 { color: #222222; }
+.section.dark .section-header p { color: #555555; }
+.section-header .kicker { color: var(--red); letter-spacing: .08em; }
+.section-header h2, .section-header h1 { color: #222222; letter-spacing: 0; text-transform: uppercase; }
+.card { border-color: #D6D6D6; border-radius: 2px; box-shadow: none; }
+.card:hover { border-color: #BDBDBD; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+.card.dark { background: #242424; border-color: #242424; color: #FFFFFF; }
+.card .tag { border-radius: 2px; background: rgba(255,229,0,.45); color: #222222; }
+.card .tag.red { background: rgba(215,25,32,.10); color: var(--red); }
+.cov-accordion { border-radius: 2px; }
+.cov-accordion summary h3::before { border-radius: 0; background: var(--red); }
+
+.btn { border-radius: 2px; font-weight: 800; text-transform: uppercase; }
+.btn.wa, .btn.blue { background: var(--red); border: 0; border-radius: 2px; box-shadow: none; color: #FFFFFF; }
+.btn.wa:hover, .btn.blue:hover { background: #B9151B; border-color: #B9151B; box-shadow: none; filter: none; }
+.btn.wa:active, .btn.blue:active { box-shadow: none; }
+.btn.gold { background: var(--gold); border: 0; border-radius: 2px; box-shadow: none; color: #222222; }
+.btn.gold:hover, .btn.gold:active { box-shadow: none; }
+.cta-banner { max-width: none; border-radius: 2px; background: #EFEFEF; color: #222222; }
+.cta-banner h2 { color: #222222; text-transform: uppercase; }
+.cta-banner p { color: #555555; }
+.whatsapp-float { border: 0; box-shadow: none; }
+.whatsapp-float:hover, .whatsapp-float:active { box-shadow: none; }
+footer { background: #161616; color: #CCCCCC; }
+footer .f-title { color: var(--gold); }
+footer a { color: #FFFFFF; }
+footer a:hover { color: var(--gold); }
+.breadcrumb { color: #666666; }
+.breadcrumb a { color: var(--red); }
+.article h2, .article strong { color: #222222; }
+.article p, .article li { color: #555555; }
+.article-badge { border-radius: 2px; background: rgba(255,229,0,.45); color: #222222; }
+
+@media (max-width: 900px) {
+  header { top: 35px; }
+  .hero { padding: 30px 16px; }
+  .hero-content { align-items: flex-start; }
+  .hero .stats { justify-content: flex-start; }
+  .hero .stats .stat { flex: 1 1 150px; white-space: normal; }
+  .vehicle-search-kicker { text-align: left; }
+}
+@media (max-width: 700px) {
+  .vehicle-search-bar, .vs-field select { border-radius: 2px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header { background: #161616; }
+}  

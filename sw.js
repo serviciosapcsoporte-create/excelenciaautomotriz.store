@@ -1,7 +1,7 @@
-/* Excelencia Automotriz - Service Worker v3
+/* Excelencia Automotriz - Service Worker v5
    GitHub Pages fija Cache-Control max-age=600 y no permite headers custom.
    Este SW extiende a 1 año (31536000s) para visitas repetidas y offline. */
-var CACHE = 'excelencia-v4';
+var CACHE = 'excelencia-v5';
 var CORE = [
   '/',
   '/index.html',
@@ -13,6 +13,7 @@ var CORE = [
   '/img/bateria-3d-378.webp',
   '/img/hero-battery.mp4',
   '/js/script.js',
+  '/css/site.css',
   '/css/style.css'
 ];
 var LONG_CACHE = 'public, max-age=31536000, immutable';
