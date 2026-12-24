@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domicilio Gratis de Baterías en Bogotá | Excelencia Automotriz</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="fonts/inter.css">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <style>
+    .shipping-page { background: #fff; color: #242424; font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
+    .shipping-page .topbar { background: #ffe500; color: #171717; padding: 8px 0; font-size: 12px; letter-spacing: 0; overflow: hidden; }
+    .shipping-page .topbar .tb-sep { background: rgba(0,0,0,.3); }
+    .shipping-page header { top: 34px; background: #161616; border: 0; backdrop-filter: none; }
+    .shipping-page .navbar { max-width: 1240px; height: 66px; }
+    .shipping-page .brand-logo { filter: none; background: #fff; padding: 3px; border-radius: 2px; }
+    .shipping-page .nav-links a { color: #fff; border-radius: 2px; font-size: 12px; text-transform: uppercase; }
+    .shipping-page .nav-links a:hover,
+    .shipping-page .nav-links a.active { background: #333; color: #ffe500; }
+    .shipping-page .cta-top.wa { background: #df2027; border: 0; border-radius: 2px; box-shadow: none; color: #fff; font-weight: 800; text-transform: uppercase; }
+    .shipping-page .hero { min-height: 0; display: block; padding: 38px 24px 0; background: #fff; color: #242424; isolation: auto; }
+    .shipping-page .hero-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .75fr); align-items: center; gap: 48px; }
+    .shipping-page .hero h1 { max-width: 650px; color: #202020; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.02; letter-spacing: 0; text-transform: uppercase; }
+    .shipping-page .hero h1 .hl { color: #d71920; }
+    .shipping-page .hero .sub { max-width: 600px; margin-top: 20px; color: #555; font-size: 17px; line-height: 1.55; }
+    .shipping-page .hero .stats { justify-content: flex-start; gap: 8px; margin-top: 20px; }
+    .shipping-page .hero .stat { border: 1px solid #d9d9d9; border-radius: 2px; background: #f3f3f3; color: #282828; box-shadow: none; font-size: 12px; font-weight: 700; }
+    .shipping-page .hero .btn.wa { display: flex; width: min(100%, 430px); justify-content: center; margin-top: 22px; border: 0; border-radius: 2px; background: #d71920; box-shadow: none; color: #fff; font-size: 14px; font-weight: 800; text-transform: uppercase; }
+    .shipping-page .hero .btn.wa:hover { background: #b9151b; box-shadow: none; }
+    .shipping-page .battery-wrap { padding: 18px; background: #f3f3f3; }
+    .shipping-page .battery-img { width: 100%; max-width: 460px; aspect-ratio: 1.35; object-fit: contain; }
+    .shipping-page .section { max-width: 1120px; padding: 42px 24px; }
+    .shipping-page .section-header { max-width: 760px; margin-bottom: 24px; }
+    .shipping-page .section-header .kicker { color: #d71920; letter-spacing: .08em; }
+    .shipping-page .section-header h2 { color: #222; font-size: 26px; letter-spacing: 0; text-transform: uppercase; }
+    .shipping-page .section-header p { color: #5b5b5b; }
+    .shipping-page .grid { gap: 0; border-top: 1px solid #d7d7d7; border-bottom: 1px solid #d7d7d7; }
+    .shipping-page .card { border: 0; border-right: 1px solid #d7d7d7; border-radius: 0; padding: 22px; box-shadow: none; }
+    .shipping-page .card:last-child { border-right: 0; }
+    .shipping-page .card .tag { border-radius: 2px; background: #ffe500; color: #202020; }
+    .shipping-page .card h3 { color: #262626; font-size: 16px; font-weight: 800; text-transform: uppercase; }
+    .shipping-page .card p { color: #555; line-height: 1.65; }
+    .shipping-page .card a { color: #c4161c; font-weight: 700; }
+    .shipping-page .text-sm { color: #555; }
+    .shipping-page .cta-banner { max-width: none; border-radius: 0; background: #ececec; color: #222; padding: 32px 24px; }
+    .shipping-page .cta-banner h2 { color: #222; text-transform: uppercase; }
+    .shipping-page .cta-banner p { color: #555; }
+    .shipping-page .cta-banner .btn.wa { border: 0; border-radius: 2px; background: #d71920; box-shadow: none; text-transform: uppercase; }
+    .shipping-page footer { background: #161616; color: #fff; }
+    .shipping-page footer p { color: #ccc; }
+    .shipping-page footer a { color: #ffe500; }
+    @media (max-width: 900px) {
+      .shipping-page header { top: 32px; }
+      .shipping-page .hero { padding: 28px 16px 0; }
+      .shipping-page .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .shipping-page .hero-grid > div:first-child { order: 0; }
+      .shipping-page .battery-wrap { order: 1; }
+      .shipping-page .hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
+      .shipping-page .hero .stats { justify-content: flex-start; }
+      .shipping-page .hero .stat { flex: 1 1 150px; white-space: normal; text-align: center; }
+      .shipping-page .whatsapp-float { display: none; }
+      .shipping-page .section { padding: 30px 16px; }
+      .shipping-page .grid { border-bottom: 0; }
+      .shipping-page .card { border-right: 0; border-bottom: 1px solid #d7d7d7; padding: 18px 4px; }
+      .shipping-page .card:last-child { border-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shipping-page .topbar-track { animation: none; }
+    }
+  </style>
+</head>
+<body class="shipping-page">
+  <div class="topbar">
+    <div class="topbar-track">
+      <span>Domicilio e instalaci&oacute;n GRATIS en Bogot&aacute;</span>
+      <span class="tb-sep"></span>
+      <span>19 localidades</span>
+      <span class="tb-sep"></span>
+      <span>Garant&iacute;a Willard de 12 meses</span>
+      <span class="tb-sep"></span>
+      <span aria-hidden="true">Domicilio e instalaci&oacute;n GRATIS en Bogot&aacute;</span>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <span aria-hidden="true">19 localidades</span>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <span aria-hidden="true">Garant&iacute;a Willard de 12 meses</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="navbar">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/logo-142.webp" srcset="img/logo-142.webp 142w, img/logo-284.webp 284w" sizes="71px" width="142" height="68" alt="Excelencia Automotriz">
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="willard.html">Precios Willard</a>
+        <a href="puente-aranda.html">Puente Aranda</a>
+        <a href="baterias-a-domicilio.html">A Domicilio</a>
+        <a href="comparativas.html">Comparativas</a>
+        <a href="blog.html">Blog</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <a class="cta-top wa" href="https://wa.me/573204420417?text=Hola%20Excelencia%2C%20quiero%20confirmar%20el%20domicilio%20de%20una%20bater%C3%ADa">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumb"><a href="index.html">Inicio</a> &rsaquo; Domicilio gratis</nav>
+
+    <section class="hero">
+      <video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="img/bateria-3d-660.webp?v=3" aria-hidden="true">
+        <source src="img/hero-battery.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+      <div class="hero-blob"></div>
+      <div class="hero-grid">
+        <div>
+          <h1>Bater&iacute;a nueva, <span class="hl">hasta donde est&aacute; tu carro</span></h1>
+          <p class="sub">En las 19 localidades de Bogot&aacute;, llevamos e instalamos tu bater&iacute;a Willard sin cobrar domicilio. Escr&iacute;benos tu ubicaci&oacute;n y el modelo del veh&iacute;culo para confirmar referencia, disponibilidad y tiempo estimado.</p>
+          <div class="stats">
+            <span class="stat">Domicilio gratis en Bogot&aacute;</span>
+            <span class="stat">Instalaci&oacute;n incluida</span>
+            <span class="stat">Garant&iacute;a de 12 meses</span>
+          </div>
+          <a class="btn wa mt-4" href="https://wa.me/573204420417?text=Hola%20Excelencia%2C%20quiero%20confirmar%20domicilio%20gratis.%20Mi%20ubicaci%C3%B3n%20es%3A">Confirmar domicilio por WhatsApp &rarr;</a>
+        </div>
+        <div class="battery-wrap">
+          <img class="battery-img" src="img/bateria-3d-660.webp" srcset="img/bateria-3d-378.webp 378w, img/bateria-3d-660.webp 660w" sizes="(min-width:600px) 560px, 92vw" width="660" height="440" alt="Batería Willard con servicio de domicilio e instalación en Bogotá" loading="eager" decoding="async">
+        </div>
+      </div>
+    
+      </div>
+    </section>
+
+    <section class="section" id="incluye">
+      <div class="section-header">
+        <span class="kicker">SERVICIO EN BOGOT&Aacute;</span>
+        <h2>Lo que recibes con el domicilio</h2>
+        <p>Coordinamos la visita contigo antes de salir para llevar la referencia adecuada y explicarte el valor final.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><div class="tag">01</div><h3>Entrega sin costo</h3><p>El domicilio de bater&iacute;as en las localidades de Bogot&aacute; no tiene cobro adicional.</p></div>
+        <div class="card"><div class="tag">02</div><h3>Instalaci&oacute;n en el sitio</h3><p>Instalamos la bater&iacute;a en tu ubicaci&oacute;n y retiramos la anterior si vas a entregarla.</p></div>
+        <div class="card"><div class="tag green">03</div><h3>Precio confirmado</h3><p>Si entregas tu bater&iacute;a usada en buen estado, puede aplicar descuento seg&uacute;n la referencia. Te confirmamos el total antes de agendar.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="cobertura">
+      <div class="section-header">
+        <span class="kicker">COBERTURA</span>
+        <h2>Servicio en las 19 localidades de Bogot&aacute;</h2>
+        <p>Consulta con nosotros el tiempo estimado para tu direcci&oacute;n. La llegada depende de la ubicaci&oacute;n, el tr&aacute;fico y la disponibilidad de la bater&iacute;a.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><h3>Norte y noroccidente</h3><p><a href="localidades/usaquen.html">Usaqu&eacute;n</a>, <a href="localidades/suba.html">Suba</a>, <a href="localidades/chapinero.html">Chapinero</a>, <a href="localidades/barrios-unidos.html">Barrios Unidos</a> y <a href="localidades/engativa.html">Engativ&aacute;</a>.</p></div>
+        <div class="card"><h3>Occidente y suroccidente</h3><p><a href="localidades/fontibon.html">Fontib&oacute;n</a>, <a href="localidades/kennedy.html">Kennedy</a>, <a href="localidades/bosa.html">Bosa</a> y <a href="puente-aranda.html">Puente Aranda</a>.</p></div>
+        <div class="card"><h3>Centro, sur y oriente</h3><p><a href="localidades/ciudad-bolivar.html">Ciudad Bol&iacute;var</a>, <a href="localidades/usme.html">Usme</a>, <a href="localidades/san-cristobal.html">San Crist&oacute;bal</a>, <a href="localidades/tunjuelito.html">Tunjuelito</a>, <a href="localidades/rafael-uribe.html">Rafael Uribe</a>, <a href="localidades/antonio-narino.html">Antonio Nari&ntilde;o</a>, <a href="localidades/teusaquillo.html">Teusaquillo</a>, <a href="localidades/la-candelaria.html">La Candelaria</a>, <a href="localidades/santa-fe.html">Santa Fe</a> y <a href="localidades/los-martires.html">Los M&aacute;rtires</a>.</p></div>
+      </div>
+      <p class="text-sm mt-4">Para <a href="localidades/soacha.html">Soacha</a>, <a href="localidades/chia.html">Ch&iacute;a</a>, <a href="localidades/mosquera.html">Mosquera</a> y otros municipios cercanos, escr&iacute;benos para coordinar cobertura y disponibilidad.</p>
+    </section>
+
+    <section class="section" id="coordinar">
+      <div class="section-header">
+        <span class="kicker">F&Aacute;CIL DE COORDINAR</span>
+        <h2>Confirma tu servicio en tres pasos</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><div class="tag">1</div><h3>Env&iacute;a los datos</h3><p>Comparte tu ubicaci&oacute;n, placa y modelo del carro por WhatsApp.</p></div>
+        <div class="card"><div class="tag">2</div><h3>Revisa la cotizaci&oacute;n</h3><p>Te confirmamos la bater&iacute;a compatible, el precio y el tiempo aproximado de llegada.</p></div>
+        <div class="card"><div class="tag green">3</div><h3>Recibe e instala</h3><p>Coordinamos la visita. El pago es contra entrega y recibes garant&iacute;a Willard de 12 meses.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-banner">
+        <h2>&iquest;Necesitas cambiar la bater&iacute;a hoy?</h2>
+        <p>Cu&eacute;ntanos d&oacute;nde est&aacute;s y te confirmamos cobertura, referencia y hora estimada.</p>
+        <a class="btn wa" href="https://wa.me/573204420417?text=Hola%20Excelencia%2C%20necesito%20bater%C3%ADa%20a%20domicilio.%20Mi%20ubicaci%C3%B3n%20es%3A">Cotizar domicilio gratis &rarr;</a>
+      </div>
+    </section>
+
+    <a class="whatsapp-float" href="https://wa.me/573204420417?text=Hola%20Excelencia%2C%20quiero%20cotizar%20bater%C3%ADa%20a%20domicilio" aria-label="WhatsApp">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.83 14.12c-.25.7-1.45 1.33-2 1.38-.51.04-1.16.07-1.87-.12-.43-.11-.99-.32-1.7-.63-3-1.29-4.95-4.3-5.1-4.5-.15-.2-1.22-1.62-1.22-3.1 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37l.58.01c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.32-.3.5l-.45.53c-.15.15-.31.32-.13.61.18.3.8 1.32 1.71 2.14 1.18 1.06 2.17 1.39 2.48 1.55.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.7-.15.29.1 1.82.86 2.13 1.02.31.15.52.23.6.36.08.13.17.76-.17 1.44z"/></svg>
+    </a>
+  </main>
+
+  <footer>
+    <div class="f-title">EXCELENCIA AUTOMOTRIZ</div>
+    <p>Willard Extrema Oficial &middot; Instalaci&oacute;n incluida &middot; Garant&iacute;a 12 meses</p>
+    <p class="mt-2">Cra. 56 #14-56, Puente Aranda, Bogot&aacute; &middot; <a href="tel:3204420417">3204420417</a> &middot; <a href="https://wa.me/573204420417">WhatsApp</a></p>
+    <p class="mt-2 text-xs">Domicilio gratis en las 19 localidades de Bogot&aacute;</p>
+    <p class="mt-2 text-xs">&copy; 2026 Excelencia Automotriz JAS. Todos los derechos reservados. P&aacute;gina oficial: <a href="https://dogweb.lat/" target="_blank" rel="noopener">dogweb.lat</a></p>
+    <p class="mt-2 text-xs">Fabricante oficial: <a href="https://bateriaswillard.com/" target="_blank" rel="noopener">Bater&iacute;as Willard</a></p>
+  </footer>
+</body>
+</html>
