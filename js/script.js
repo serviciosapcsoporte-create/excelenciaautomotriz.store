@@ -29,7 +29,7 @@ function initVehicleSearch() {
   const marcaSel = document.getElementById('vs-marca');
   const modeloSel = document.getElementById('vs-modelo');
   const cta = document.getElementById('vs-cta');
-  if (!marcaSel || !modeloSel || !cta) { console.error('[vehicle-search] ids no encontrados', {marcaSel, modeloSel, cta}); return; }
+  if (!marcaSel || !modeloSel || !cta) { console.warn('[vehicle-search] ids no encontrados', {marcaSel, modeloSel, cta}); return; }
   console.log('[vehicle-search] init');
   const DATA = {
     "Toyota": { modelos: ["Hilux","Corolla","Corolla Cross","Prado","Fortuner"], ref: "27/1000" },
